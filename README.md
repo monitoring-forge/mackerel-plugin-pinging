@@ -98,3 +98,13 @@ pinging.googledns_rtt_ms.90_percentile  10.919082       1556117540
 ## Install
 
 Please download release page or `mkr plugin install kazeburo/mackerel-plugin-pinging`.
+
+## Verify release archives
+
+Verify the build provenance of a downloaded release archive with the GitHub CLI:
+
+```sh
+gh attestation verify mackerel-plugin-pinging_linux_amd64.zip --repo monitoring-forge/mackerel-plugin-pinging
+```
+
+Use the downloaded archive name for other platforms. Attestations are available for releases published after this workflow was introduced.
