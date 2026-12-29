@@ -10,7 +10,7 @@
 mkr plugin install kazeburo/mackerel-plugin-pinging
 ```
 
-ICMP ソケットを作成するため、通常は root 権限が必要です。Mackerel Agent から実行する場合も、実行ユーザーが必要な権限を持つように設定してください。
+IPv4・IPv6 ともに、一般ユーザーで利用できる ICMP データグラムソケット（`SOCK_DGRAM`）を優先します。作成できない場合のみ、従来の `SOCK_RAW` にフォールバックします。
 
 ## 使い方
 
@@ -60,7 +60,7 @@ command = "/path/to/mackerel-plugin-pinging --host 8.8.8.8 --key-prefix google_d
 command = "/path/to/mackerel-plugin-pinging --host 1.1.1.1 --key-prefix cloudflare_dns"
 ```
 
-Mackerel Agentを root権限で実行できない環境では、sudoers でこのバイナリの実行だけを許可するか、Linux では必要最小限の `CAP_NET_RAW` capability を付与してください。バイナリへの SUID 設定は、不要な root 権限を与えるため推奨しません。
+Linux では、Mackerel Agent の実行ユーザーのグループ ID が `net.ipv4.ping_group_range` の範囲内にあるか確認してください。`SOCK_RAW` が必要な場合は、root 権限または Linux の `CAP_NET_RAW` が必要です。
 
 ## 出力メトリクス
 

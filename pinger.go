@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"net"
 
 	ping "github.com/digineo/go-ping"
@@ -12,14 +13,20 @@ func resolveIPAddrAndPinger(addr string) (*net.IPAddr, *ping.Pinger, error) {
 		return nil, nil, err
 	}
 
-	var pinger *ping.Pinger
+	var bind4, bind6 string
 	if r.IP.To4() != nil {
-		pinger, err = ping.New("0.0.0.0", "")
+		bind4 = "0.0.0.0"
 	} else {
-		pinger, err = ping.New("", "::")
+		bind6 = "::"
 	}
-	if err != nil {
-		return r, nil, err
+
+	pinger, udpErr := ping.NewUDP(bind4, bind6)
+	if udpErr != nil {
+		// Fall back to raw ICMP when datagram sockets are unavailable.
+		pinger, err = ping.New(bind4, bind6)
+		if err != nil {
+			return r, nil, fmt.Errorf("ICMP datagram: %w, raw: %w", udpErr, err)
+		}
 	}
 	return r, pinger, nil
 }
