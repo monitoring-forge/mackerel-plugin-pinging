@@ -1,5 +1,9 @@
 # Changelog
 
+## [v0.0.14](https://github.com/monitoring-forge/mackerel-plugin-pinging/compare/v0.0.13...v0.0.14) - 2026-12-29
+
+- use SOCK_DGRAM socket by @kazeburo in https://github.com/monitoring-forge/mackerel-plugin-pinging/pull/53
+
 ## [v0.0.13](https://github.com/monitoring-forge/mackerel-plugin-pinging/compare/v0.0.12...v0.0.13) - 2026-12-29
 
 - ci: bump Songmu/tagpr from 1.21.4 to 1.22.0 in the tagpr group by @dependabot[bot] in https://github.com/monitoring-forge/mackerel-plugin-pinging/pull/42
