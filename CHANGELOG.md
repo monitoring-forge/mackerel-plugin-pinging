@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.0.15](https://github.com/monitoring-forge/mackerel-plugin-pinging/compare/v0.0.14...v0.0.15) - 2027-01-02
+
+- go: bump golang.org/x/sys from 0.50.0 to 0.51.0 in the golang-x group by @dependabot[bot] in https://github.com/monitoring-forge/mackerel-plugin-pinging/pull/56
+- Sync files with `monitoring-forge/github-common` by @monitoring-forge-files-sync-action[bot] in https://github.com/monitoring-forge/mackerel-plugin-pinging/pull/55
+- go: bump the dependencies group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/monitoring-forge/mackerel-plugin-pinging/pull/57
+
 ## [v0.0.14](https://github.com/monitoring-forge/mackerel-plugin-pinging/compare/v0.0.13...v0.0.14) - 2026-12-29
 
 - use SOCK_DGRAM socket by @kazeburo in https://github.com/monitoring-forge/mackerel-plugin-pinging/pull/53
