@@ -1,4 +1,4 @@
-VERSION=0.0.14
+VERSION=0.0.15
 LDFLAGS=-ldflags "-w -s -X main.version=${VERSION}"
 
 all: mackerel-plugin-pinging
